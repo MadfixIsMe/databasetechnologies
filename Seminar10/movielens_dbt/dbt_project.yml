@@ -1,0 +1,16 @@
+name: 'movielens_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'movielens_dbt'
+
+model-paths: ["models"]
+
+models:
+  movielens_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+    reporting:
+      +materialized: view
