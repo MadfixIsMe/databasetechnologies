@@ -1,0 +1,2 @@
+SELECT DISTINCT TO_CHAR(order_date, 'YYYYMMDD')::INT AS date_id, order_date::DATE AS full_date, EXTRACT(DAY FROM order_date)::INT AS day, EXTRACT(MONTH FROM order_date)::INT AS month, TRIM(TO_CHAR(order_date, 'Month')) AS month_name, EXTRACT(QUARTER FROM order_date)::INT AS quarter, EXTRACT(YEAR FROM order_date)::INT AS year, EXTRACT(ISODOW FROM order_date)::INT AS day_of_week, TRIM(TO_CHAR(order_date, 'Day')) AS day_name
+FROM {{ ref('stg_orders') }}

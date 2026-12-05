@@ -1,0 +1,2 @@
+SELECT productid::INT AS product_id, TRIM(productname)::VARCHAR(255) AS product_name, supplierid::INT AS supplier_id, categoryid::INT AS category_id, TRIM(unit)::VARCHAR(255) AS unit, price::NUMERIC(10,2) AS price
+FROM {{ source('bronze', 'products') }}

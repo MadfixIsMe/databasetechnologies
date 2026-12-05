@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: Dimenzia používateľov s vekovou skupinou a povolaním.
+    columns:
+      - name: user_id
+        description: Identifikátor používateľa.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_movie
+    description: Dimenzia filmov so zoznamom žánrov.
+    columns:
+      - name: movie_id
+        description: Identifikátor filmu.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Dimenzia dátumu hodnotenia.
+    columns:
+      - name: date_id
+        description: Identifikátor dátumu vo formáte YYYYMMDD.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    description: Dimenzia času hodnotenia.
+    columns:
+      - name: time_id
+        description: Identifikátor času vo formáte HHMMSS.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_rating
+    description: Faktová tabuľka hodnotení filmov.
+    columns:
+      - name: rating_id
+        description: Identifikátor hodnotenia.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: Odkaz na dimenziu používateľov.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+
+      - name: movie_id
+        description: Odkaz na dimenziu filmov.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_id
+
+      - name: date_id
+        description: Odkaz na dimenziu dátumu.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: time_id
+        description: Odkaz na dimenziu času.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+
+      - name: rating
+        description: Hodnotenie filmu v rozsahu 1 až 5.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]

@@ -1,0 +1,2 @@
+SELECT userid::INT AS user_id, TRIM(fname)::VARCHAR(100) AS first_name, TRIM(lname)::VARCHAR(100) AS last_name, age::INT AS age, TRIM(gender)::VARCHAR(10) AS gender, occupationid::INT AS occupation_id, educationid::INT AS education_id
+FROM {{ source('bronze', 'users') }}

@@ -1,0 +1,3 @@
+SELECT isbn, title, author, publication_year, publisher
+FROM (SELECT TRIM(isbn)::VARCHAR(20) AS isbn, TRIM(title)::TEXT AS title, NULLIF(TRIM(author), '')::TEXT AS author, CASE WHEN year BETWEEN 1800 AND 2024 THEN year END AS publication_year, NULLIF(TRIM(publisher), '')::TEXT AS publisher, ROW_NUMBER() OVER (PARTITION BY TRIM(isbn) ORDER BY title) AS rn FROM {{ source('bronze', 'books') }}) b
+WHERE rn = 1

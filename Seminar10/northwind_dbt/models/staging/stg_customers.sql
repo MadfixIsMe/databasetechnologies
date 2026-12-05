@@ -1,0 +1,2 @@
+SELECT customerid::INT AS customer_id, TRIM(customername)::VARCHAR(255) AS customer_name, TRIM(contactname)::VARCHAR(255) AS contact_name, TRIM(address)::VARCHAR(255) AS address, TRIM(city)::VARCHAR(255) AS city, NULLIF(TRIM(postalcode), '')::VARCHAR(50) AS postal_code, TRIM(country)::VARCHAR(255) AS country
+FROM {{ source('bronze', 'customers') }}

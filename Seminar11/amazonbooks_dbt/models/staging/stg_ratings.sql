@@ -1,0 +1,2 @@
+SELECT ROW_NUMBER() OVER (ORDER BY datetime, userid, isbn)::INT AS rating_id, TRIM(isbn)::VARCHAR(20) AS isbn, userid::INT AS user_id, rating::INT AS rating, datetime::TIMESTAMP AS rated_at
+FROM {{ source('bronze', 'ratings') }}

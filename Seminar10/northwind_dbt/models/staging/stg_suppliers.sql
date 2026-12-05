@@ -1,0 +1,2 @@
+SELECT supplierid::INT AS supplier_id, TRIM(suppliername)::VARCHAR(255) AS supplier_name, TRIM(contactname)::VARCHAR(255) AS contact_name, TRIM(city)::VARCHAR(255) AS city, TRIM(country)::VARCHAR(255) AS country
+FROM {{ source('bronze', 'suppliers') }}
